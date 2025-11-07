@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术知识问答挑战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>技术知识问答挑战</h1>
+            <p class="subtitle">测试你的技术知识，赢取惊喜奖励！</p>
+        </header>
+        
+        <div class="content">
+            <!-- 选择前端/后端屏幕 -->
+            <div id="selectionScreen" class="selection-screen">
+                <h2>请选择你的挑战领域</h2>
+                <p>选择一个你感兴趣或擅长的技术领域开始答题</p>
+                <div class="selection-buttons">
+                    <button class="btn" onclick="selectCategory('frontend')">前端开发</button>
+                    <button class="btn" onclick="selectCategory('backend')">后端开发</button>
+                </div>
+            </div>
+            
+            <!-- 选择板块屏幕 -->
+            <div id="categoryScreen" class="category-screen" style="display: none;">
+                <h2 id="categoryTitle">选择知识板块</h2>
+                <p>选择一个具体的技术板块开始答题</p>
+                <div class="category-grid" id="categoryGrid">
+                    <!-- 动态生成板块 -->
+                </div>
+                <button class="btn btn-back" onclick="goBackToSelection()">返回</button>
+            </div>
+            
+            <!-- 答题屏幕 -->
+            <div id="quizScreen" class="quiz-screen" style="display: none;">
+                <h2 id="quizTitle">题目</h2>
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                <div class="question-container">
+                    <div class="question-text" id="questionText"></div>
+                    <div class="options-container" id="optionsContainer">
+                        <!-- 动态生成选项 -->
+                    </div>
+                </div>
+                <div class="quiz-buttons">
+                    <button class="btn" id="submitBtn" onclick="submitAnswer()" disabled>提交答案</button>
+                    <button class="btn btn-back" onclick="goBackToCategory()">返回板块</button>
+                </div>
+            </div>
+            
+            <!-- 抽奖屏幕 -->
+            <div id="lotteryScreen" class="lottery-screen" style="display: none;">
+                <h2 id="lotteryTitle">幸运抽奖</h2>
+                <p class="lottery-subtitle">你还有 <span id="lotteryChances">0</span> 次抽奖机会</p>
+                
+                <div class="lottery-container">
+                    <div class="prize-wheel" id="prizeWheel">
+                        <div class="wheel-center"></div>
+                        <div class="prize-item" style="transform: rotate(0deg);">
+                            <span>保温杯</span>
+                        </div>
+                        <div class="prize-item" style="transform: rotate(60deg);">
+                            <span>棒棒糖</span>
+                        </div>
+                        <div class="prize-item" style="transform: rotate(120deg);">
+                            <span>普通钥匙扣</span>
+                        </div>
+                        <div class="prize-item" style="transform: rotate(180deg);">
+                            <span>定制钥匙扣</span>
+                        </div>
+                        <div class="prize-item" style="transform: rotate(240deg);">
+                            <span>薯片</span>
+                        </div>
+                        <div class="prize-item" style="transform: rotate(300deg);">
+                            <span>学习资料</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn lottery-btn" id="spinBtn" onclick="spinWheel()">开始抽奖</button>
+                </div>
+                
+                <div class="prizes-list">
+                    <h3>奖品列表</h3>
+                    <div class="prizes-grid">
+                        <div class="prize-card">
+                            <div class="prize-icon">🏆</div>
+                            <h4>保温杯</h4>
+                            <p>数量: 1个</p>
+                        </div>
+                        <div class="prize-card">
+                            <div class="prize-icon">🍭</div>
+                            <h4>棒棒糖</h4>
+                            <p>数量: 130个</p>
+                        </div>
+                        <div class="prize-card">
+                            <div class="prize-icon">🔑</div>
+                            <h4>普通钥匙扣</h4>
+                            <p>数量: 50个</p>
+                        </div>
+                        <div class="prize-card">
+                            <div class="prize-icon">🔐</div>
+                            <h4>定制钥匙扣</h4>
+                            <p>数量: 50个</p>
+                        </div>
+                        <div class="prize-card">
+                            <div class="prize-icon">🥔</div>
+                            <h4>薯片</h4>
+                            <p>数量: 50包</p>
+                        </div>
+                        <div class="prize-card">
+                            <div class="prize-icon">📚</div>
+                            <h4>学习资料</h4>
+                            <p>数量: 不限量</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-back" onclick="goBackToCategoryFromLottery()">返回板块</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 结果弹窗 -->
+    <div id="resultModal" class="result-modal" style="display: none;">
+        <div class="result-content">
+            <div id="resultIcon" class="result-icon"></div>
+            <h2 id="resultTitle"></h2>
+            <div class="explanation" id="explanationText"></div>
+            <button class="btn" id="nextBtn">确定</button>
+        </div>
+    </div>
+    
+    <!-- 抽奖结果弹窗 -->
+    <div id="lotteryResultModal" class="result-modal" style="display: none;">
+        <div class="result-content">
+            <div id="lotteryResultIcon" class="result-icon"></div>
+            <h2 id="lotteryResultTitle"></h2>
+            <div class="explanation" id="lotteryResultText"></div>
+            <button class="btn" id="lotteryNextBtn">确定</button>
+        </div>
+    </div>
+    
+    <!-- 抽奖结果展示屏幕 -->
+    <div id="lotteryResultScreen" class="lottery-result-screen" style="display: none;">
+        <h2>抽奖结果</h2>
+        <p class="result-subtitle">恭喜你获得了以下奖品！</p>
+        
+        <div class="result-container" id="resultContainer">
+            <!-- 动态生成抽奖结果 -->
+        </div>
+        
+        <div class="result-summary">
+            <p>你一共获得了 <span id="totalPrizes">0</span> 件奖品</p>
+        </div>
+        
+        <div class="result-buttons">
+            <button class="btn" onclick="goBackToCategoryFromResult()">返回板块</button>
+            <button class="btn btn-secondary" onclick="shareResults()">分享结果</button>
+        </div>
+    </div>
+    <footer>
+        <p>© 2023 技术知识问答挑战 | 设计用于百团大战活动</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
